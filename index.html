@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Opening Mawaadi…</title>
+  <script>
+    (function () {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      const androidUrl = "https://play.google.com/store/apps/details?id=com.platform.mawaadi";
+      const iosUrl = "https://apps.apple.com/lb/app/mawaadi/id6744581904";
+      const isAndroid = /android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const destination = isAndroid ? androidUrl : (isIOS ? iosUrl : null);
+
+      if (destination) {
+        window.location.replace(destination);
+      } else {
+        document.addEventListener("DOMContentLoaded", function () {
+          document.getElementById("message").textContent =
+            "Please open this page on an Android or iPhone device to download Mawaadi.";
+          document.getElementById("android").href = androidUrl;
+          document.getElementById("ios").href = iosUrl;
+          document.getElementById("choices").hidden = false;
+        });
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main>
+    <h1 id="message">Opening Mawaadi…</h1>
+    <section id="choices" hidden>
+      <p><a id="android" href="#">Download for Android</a></p>
+      <p><a id="ios" href="#">Download for iPhone</a></p>
+    </section>
+  </main>
+</body>
+</html>
